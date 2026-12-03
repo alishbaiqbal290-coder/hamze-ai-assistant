@@ -153,6 +153,20 @@ function stopCall(){
 
 input.addEventListener('keypress', (e)=>{ if(e.key==='Enter') sendMsg(); });
 window.onload = ()=>{ addMsg("Assalam u Alaikum! Main Hamze AI hoon. Aap mujhse baat karein, main jawab dungi. Aap Islam, Pakistan, taleem ya kisi bhi cheez ke bare me pooch sakte hain.", 'ai'); };
-</script>
+</script>const API_KEY = "یہاں اپنی Key پیسٹ کرو";
+
+async function getRealAIReply(msg){
+  try{
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: msg }] }] })
+    });
+    const data = await res.json();
+    return data.candidates[0].content.parts[0].text;
+  }catch(e){
+    return "یار تھوڑا مسئلہ ہو گیا، دوبارہ پوچھو۔";
+  }
+
 </body>
 </html>
